@@ -1,6 +1,6 @@
 # Ubuntu 22.04 Bluetooth backport for Linux 6.8
 
-This work backports the Linux 7.3 `btusb`/`btmtk` drivers with driver-local
+This work backports the Linux 7.4 `btusb`/`btmtk` drivers with driver-local
 compatibility changes. It does not backport the Bluetooth core or add Linux
 6.8 support to the WiFi modules. The upstream 6.17+ support statement is unchanged.
 
@@ -53,12 +53,12 @@ has not been tested. The explicit DKMS build/install path was tested.
 
 ## Sources and firmware
 
-Driver source: Linux 7.3.5, as pinned by PKGBUILD since 2.18 (7.3 from 2.17).
-SHA-256: `8f293f83d54f0b7b9be56863ebc5e4ea79d73e530b4ae55c572be97ef39f0990`.
+Driver source: Linux 7.4, as pinned by PKGBUILD since 2.19 (7.3.5 in 2.18, 7.3 in 2.17).
+SHA-256: `59e4a4492710120c2bbbb4308a230137d40e5c3addfda656ef443153f02c5db6`.
 The hardware validation recorded below was done on a package built from the
-Linux 7.2 base; the 7.3.5 rebase has been built and patch-checked but has not
-been run on that hardware.
-Target API comparison used Ubuntu linux-hwe-6.8
+Linux 7.2 base; the 7.4 rebase has been built against mainline v6.8 headers
+and patch-checked but has not been run on that hardware, and has not been built
+against the Ubuntu linux-hwe-6.8 header set. The earlier API comparison used Ubuntu
 `6.8.0-138.138~22.04.1` headers, Module.symvers and Bluetooth sources.
 Upstream copyright and licenses are retained in the drivers and patches.
 
