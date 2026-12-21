@@ -108,11 +108,17 @@ check_dkms() {
 	fi
 
 	# Check for "installed" status for current kernel
-	local current_kernel
+	local current_kernel ver
 	current_kernel="$(uname -r)"
-	if echo "$status" | has_match "${current_kernel}.*installed"; then
-		local ver
-		ver="$(echo "$status" | grep -oP 'mediatek-mt7927[,/]\s*\K[0-9.]+' | head -1 || true)"
+	# Both DKMS formats (module/version and module, version) put the kernel
+	# in field 3 when split on slash or comma. Select the version from that
+	# exact installed row, not an older kernel's first entry in the tree.
+	ver="$(printf '%s\n' "$status" | awk -F '[/,][[:space:]]*' -v kernel="$current_kernel" '
+		!found && $1 == "mediatek-mt7927" && $3 == kernel && $4 ~ /: installed([[:space:]]|$)/ {
+			print $2
+			found = 1
+		}')"
+	if [[ -n "$ver" ]]; then
 		ok "${ver:+v${ver}, }installed"
 	elif echo "$status" | has_match "installed"; then
 		fail "installed for different kernel (not ${current_kernel})"
@@ -932,4 +938,6 @@ EOF
 	fi
 }
 
-main "$@"
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+	main "$@"
+fi
